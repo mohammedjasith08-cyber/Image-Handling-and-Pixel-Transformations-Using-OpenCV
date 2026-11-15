@@ -1,6 +1,7 @@
-# Image-Handling-and-Pixel-Transformations-Using-OpenCV 
-
-## AIM:
+# Image-handling-and-Pixel-transformation-using-openCV
+## NAME:MOHAMMED JASITH J
+## REG NO:212225230180
+## AIM: 
 Write a Python program using OpenCV that performs the following tasks:
 
 1) Read and Display an Image.  
@@ -28,146 +29,332 @@ Modify the image contrast by creating two higher contrast images using scaling f
 Display the original, lower contrast, and higher contrast images.
 
 ### Step 5:
-Split the image (boy.jpg) into B, G, R components and display the channels
+Split the image (boy.jpg) into B, G, R components and display the channels.
 
-## Program Developed By:
-- **Name:** [Your Name Here]  
-- **Register Number:** [Your Register Number Here]
+### Ex. No. 01
 
-  ### Ex. No. 01
-
-#### 1. Read the image ('Eagle_in_Flight.jpg') using OpenCV imread() as a grayscale image.
+#### 1. Read the image ('city.jpg') using OpenCV imread() as a grayscale image.
 ```python
-# YOUR CODE HERE
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+img = cv2.imread("PORKO.jpg", cv2.IMREAD_GRAYSCALE)
 ```
 
 #### 2. Print the image width, height & Channel.
 ```python
-# YOUR CODE HERE
+height, width = img.shape
+
+print("Width :", width)
+print("Height:", height)
+print("Channel: 1")
 ```
 
 #### 3. Display the image using matplotlib imshow().
 ```python
-# YOUR CODE HERE
+plt.imshow(img, cmap="gray")
+plt.title("Grayscale Image")
+plt.axis("off")
+plt.show()
 ```
 
 #### 4. Save the image as a PNG file using OpenCV imwrite().
 ```python
-# YOUR CODE HERE
+cv2.imwrite("PORKO.png", img)
+print("Image saved successfully.")
 ```
 
 #### 5. Read the saved image above as a color image using cv2.cvtColor().
 ```python
-# YOUR CODE HERE
+img_gray = cv2.imread("city.png", cv2.IMREAD_GRAYSCALE)
+img_color = cv2.cvtColor(img_gray, cv2.COLOR_GRAY2RGB)
 ```
 
 #### 6. Display the Colour image using matplotlib imshow() & Print the image width, height & channel.
 ```python
-# YOUR CODE HERE
+plt.imshow(img_color)
+plt.title("Colour Image")
+plt.axis("off")
+plt.show()
+
+height, width, channel = img_color.shape
+
+print("Width :", width)
+print("Height:", height)
+print("Channel:", channel)
 ```
 
-#### 7. Crop the image to extract any specific (Eagle alone) object from the image.
+#### 7. Crop the image to extract any specific object from the image.
 ```python
-# YOUR CODE HERE
+cropped = img_color[150:450, 200:500]
+
+plt.imshow(cropped)
+plt.title("Cropped Image")
+plt.axis("off")
+plt.show()
 ```
 
 #### 8. Resize the image up by a factor of 2x.
 ```python
-# YOUR CODE HERE
+resized = cv2.resize(
+    img_color,
+    None,
+    fx=2,
+    fy=2,
+    interpolation=cv2.INTER_LINEAR
+)
+
+plt.imshow(resized)
+plt.title("Resized Image (2x)")
+plt.axis("off")
+plt.show()
 ```
 
 #### 9. Flip the cropped/resized image horizontally.
 ```python
-# YOUR CODE HERE
+flipped = cv2.flip(cropped, 1)
+
+plt.imshow(flipped)
+plt.title("Horizontally Flipped Image")
+plt.axis("off")
+plt.show()
 ```
 
-#### 10. Read in the image ('Apollo-11-launch.jpg').
+#### 10. Read in the image ('city.jpg').
 ```python
-# YOUR CODE HERE
+img = cv2.imread("PORKO.jpg")
+img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 ```
 
-#### 11. Add the following text to the dark area at the bottom of the image (centered on the image):
+#### 11. Add the following text to the dark area at the bottom of the image (centered on the image).
 ```python
-text = 'Apollo 11 Saturn V Launch, July 16, 1969'
+text = "Smart City View"
 font_face = cv2.FONT_HERSHEY_PLAIN
-# YOUR CODE HERE: use putText()
+
+text_position = (180, img_rgb.shape[0] - 20)
+
+cv2.putText(
+    img_rgb,
+    text,
+    text_position,
+    font_face,
+    2,
+    (255, 255, 255),
+    2,
+    cv2.LINE_AA
+)
 ```
 
-#### 12. Draw a magenta rectangle that encompasses the launch tower and the rocket.
+#### 12. Draw a magenta rectangle that encompasses any prominent object in the image.
 ```python
-rect_color = magenta
-# YOUR CODE HERE
+rect_color = (255, 0, 255)
+
+cv2.rectangle(
+    img_rgb,
+    (250, 180),
+    (500, 450),
+    rect_color,
+    3
+)
 ```
 
 #### 13. Display the final annotated image.
 ```python
-# YOUR CODE HERE
+plt.imshow(img_rgb)
+plt.title("Annotated City Image")
+plt.axis("off")
+plt.show()
 ```
 
-#### 14. Read the image ('Boy.jpg').
+#### 14. Read the image ('city.jpg').
 ```python
-# YOUR CODE HERE
+img = cv2.imread("PORKO.jpg")
+img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 ```
 
 #### 15. Adjust the brightness of the image.
 ```python
 # Create a matrix of ones (with data type float64)
-# matrix_ones = 
-# YOUR CODE HERE
+
+matrix = np.ones(img.shape, dtype="uint8") * 50
 ```
 
 #### 16. Create brighter and darker images.
 ```python
 img_brighter = cv2.add(img, matrix)
 img_darker = cv2.subtract(img, matrix)
-# YOUR CODE HERE
 ```
 
 #### 17. Display the images (Original Image, Darker Image, Brighter Image).
 ```python
-# YOUR CODE HERE
+plt.figure(figsize=(15,5))
+
+plt.subplot(1,3,1)
+plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+plt.title("Original Image")
+plt.axis("off")
+
+plt.subplot(1,3,2)
+plt.imshow(cv2.cvtColor(img_darker, cv2.COLOR_BGR2RGB))
+plt.title("Darker Image")
+plt.axis("off")
+
+plt.subplot(1,3,3)
+plt.imshow(cv2.cvtColor(img_brighter, cv2.COLOR_BGR2RGB))
+plt.title("Brighter Image")
+plt.axis("off")
+
+plt.show()
 ```
 
 #### 18. Modify the image contrast.
 ```python
-# Create two higher contrast images using the 'scale' option with factors of 1.1 and 1.2 (without overflow fix)
-matrix1 = 
-matrix2 = 
-# img_higher1 = 
-# img_higher2 = 
-# YOUR CODE HERE
+# Create two higher contrast images using the 'scale' option
+# with factors of 1.1 and 1.2 (without overflow fix)
+
+img_higher1 = cv2.convertScaleAbs(img, alpha=1.1, beta=0)
+img_higher2 = cv2.convertScaleAbs(img, alpha=1.2, beta=0)
 ```
 
 #### 19. Display the images (Original, Lower Contrast, Higher Contrast).
 ```python
-# YOUR CODE HERE
+plt.figure(figsize=(15,5))
+
+plt.subplot(1,3,1)
+plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+plt.title("Original")
+plt.axis("off")
+
+plt.subplot(1,3,2)
+plt.imshow(cv2.cvtColor(img_higher1, cv2.COLOR_BGR2RGB))
+plt.title("Contrast 1.1")
+plt.axis("off")
+
+plt.subplot(1,3,3)
+plt.imshow(cv2.cvtColor(img_higher2, cv2.COLOR_BGR2RGB))
+plt.title("Contrast 1.2")
+plt.axis("off")
+
+plt.show()
 ```
 
-#### 20. Split the image (boy.jpg) into the B,G,R components & Display the channels.
+#### 20. Split the image into the B, G, R components & Display the channels.
 ```python
-# YOUR CODE HERE
+B, G, R = cv2.split(img)
+
+plt.figure(figsize=(12,4))
+
+plt.subplot(1,3,1)
+plt.imshow(B, cmap="gray")
+plt.title("Blue")
+
+plt.subplot(1,3,2)
+plt.imshow(G, cmap="gray")
+plt.title("Green")
+
+plt.subplot(1,3,3)
+plt.imshow(R, cmap="gray")
+plt.title("Red")
+
+plt.show()
 ```
 
-#### 21. Merged the R, G, B , displays along with the original image
+#### 21. Merge the R, G, B displays along with the original image.
 ```python
-# YOUR CODE HERE
+merged_rgb = cv2.merge((R, G, B))
+
+plt.figure(figsize=(10,5))
+
+plt.subplot(1,2,1)
+plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+plt.title("Original")
+
+plt.subplot(1,2,2)
+plt.imshow(merged_rgb)
+plt.title("Merged RGB")
+
+plt.axis("off")
+plt.show()
 ```
 
 #### 22. Split the image into the H, S, V components & Display the channels.
 ```python
-# YOUR CODE HERE
-```
-#### 23. Merged the H, S, V, displays along with original image.
-```python
-# YOUR CODE HERE
+hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+
+H, S, V = cv2.split(hsv)
+
+plt.figure(figsize=(12,4))
+
+plt.subplot(1,3,1)
+plt.imshow(H, cmap="gray")
+plt.title("Hue")
+
+plt.subplot(1,3,2)
+plt.imshow(S, cmap="gray")
+plt.title("Saturation")
+
+plt.subplot(1,3,3)
+plt.imshow(V, cmap="gray")
+plt.title("Value")
+
+plt.show()
 ```
 
-## Output:
-- **i)** Read and Display an Image.  
-- **ii)** Adjust Image Brightness.  
-- **iii)** Modify Image Contrast.  
-- **iv)** Generate Third Image Using Bitwise Operations.
+#### 23. Merge the H, S, V displays along with the original image.
+```python
+merged_hsv = cv2.merge((H, S, V))
+merged_bgr = cv2.cvtColor(merged_hsv, cv2.COLOR_HSV2BGR)
+
+plt.figure(figsize=(10,5))
+
+plt.subplot(1,2,1)
+plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+plt.title("Original")
+
+plt.subplot(1,2,2)
+plt.imshow(cv2.cvtColor(merged_bgr, cv2.COLOR_BGR2RGB))
+plt.title("Merged HSV")
+
+plt.axis("off")
+plt.show()
+```
+
+## output
+<Figure size 640x480 with 1 Axes><img width="294" height="410" alt="image" src="https://github.com/user-attachments/assets/bff980d6-8ee6-43b5-9921-3e85779056ec" />
+
+<Figure size 640x480 with 1 Axes><img width="294" height="410" alt="image" src="https://github.com/user-attachments/assets/e13021d3-d0e0-4e2d-b9a3-e7e3097fbd21" />
+
+<Figure size 640x480 with 1 Axes><img width="294" height="410" alt="image" src="https://github.com/user-attachments/assets/b71a8d1f-1117-4b3b-b89e-0bb63e7be31d" />
+
+<Figure size 640x480 with 1 Axes><img width="294" height="410" alt="image" src="https://github.com/user-attachments/assets/6ea1f403-6f31-4ff5-9593-5767cf68a2e4" />
+
+<Figure size 640x480 with 1 Axes><img width="294" height="410" alt="image" src="https://github.com/user-attachments/assets/4167f1d4-f16e-4c08-912a-b843a0773c42" />
+
+<Figure size 640x480 with 1 Axes><img width="294" height="410" alt="image" src="https://github.com/user-attachments/assets/af41fc86-9741-4579-811d-bf1fd94f5f0c" />
+
+<Figure size 640x480 with 1 Axes><img width="294" height="410" alt="image" src="https://github.com/user-attachments/assets/e87f09af-9cc8-4cc0-8c6d-bbb858a8b11c" />
+
+<Figure size 640x480 with 1 Axes><img width="294" height="410" alt="image" src="https://github.com/user-attachments/assets/c7bd660e-c29c-4d1a-b916-5723ef7d1a62" />
+
+<Figure size 640x480 with 1 Axes><img width="294" height="410" alt="image" src="https://github.com/user-attachments/assets/67e59f07-812d-49bb-9d82-2c31aeefe3ef" />
+
+<Figure size 640x480 with 1 Axes><img width="302" height="410" alt="image" src="https://github.com/user-attachments/assets/4f74c306-927e-4702-a9a0-1ad858f6dc22" />
+
+<Figure size 640x480 with 1 Axes><img width="493" height="410" alt="image" src="https://github.com/user-attachments/assets/ab7a29e7-c7b2-42c2-b925-5c151f698580" />
+
+<Figure size 640x480 with 1 Axes><img width="389" height="410" alt="image" src="https://github.com/user-attachments/assets/f1d111e2-bfa4-4cf0-bd56-e08ceaab0198" />
+
+<Figure size 640x480 with 1 Axes><img width="294" height="410" alt="image" src="https://github.com/user-attachments/assets/7e0c7b3c-8149-4523-912c-800a49f2273f" />
+
+<Figure size 640x480 with 1 Axes><img width="294" height="410" alt="image" src="https://github.com/user-attachments/assets/ec57c675-2148-4410-b7ce-2cf707493431" />
 
 ## Result:
+
 Thus, the images were read, displayed, brightness and contrast adjustments were made, and bitwise operations were performed successfully using the Python program.
+
+
+
+
+
 
